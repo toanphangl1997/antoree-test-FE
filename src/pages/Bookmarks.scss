@@ -1,5 +1,6 @@
 .bookmarks-container {
   padding: 20px;
+  position: relative;
 
   h2 {
     font-size: 1.8rem;
@@ -13,9 +14,9 @@
   }
 
   .back-btn {
-    position: absolute;
-    top: 90px;
-    right: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     background-color: #007bff;
     color: white;
     border: none;
@@ -23,6 +24,10 @@
     border-radius: 8px;
     font-size: 15px;
     transition: all 0.2s ease;
+    margin-left: auto;
+    position: absolute; /* Luôn căn phải */
+    right: 20px;
+    top: 0;
 
     &:hover {
       background-color: #0056b3;
@@ -82,5 +87,39 @@
   small {
     font-size: 0.8rem;
     color: #aaa;
+  }
+}
+
+/* Mobile: thu nhỏ button */
+@media (max-width: 480px) {
+  .bookmarks-container {
+    .back-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+  }
+
+  .bookmarks-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 320px) {
+  .bookmarks-container {
+    .back-btn {
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+  }
+}
+
+/* Tablet trở lên: đặt button ở góc phải */
+@media (min-width: 768px) {
+  .bookmarks-container {
+    .back-btn {
+      position: absolute;
+      right: 20px;
+      top: 48px;
+    }
   }
 }

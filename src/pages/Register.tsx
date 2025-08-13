@@ -9,14 +9,26 @@ const Register: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
     try {
-      await axiosClient.post("/auth/register", { name, email, password });
+      await axiosClient.post("/auth/register", {
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      });
       navigate("/login");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Register failed");
+      const message =
+        err.response?.data?.message ||
+        "Cannot connect to server. Please try again.";
+      setError(message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -36,6 +48,7 @@ const Register: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
 
@@ -48,6 +61,7 @@ const Register: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
 
@@ -60,10 +74,16 @@ const Register: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
 
-          <button type="submit">Register</button>
+          <button
+            type="submit"
+            disabled={loading || !name || !email || !password}
+          >
+            {loading ? "Registering..." : "Register"}
+          </button>
         </form>
       </div>
     </div>

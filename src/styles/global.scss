@@ -2,12 +2,14 @@ $primary-color: #3498db;
 $secondary-color: #2ecc71;
 $text-color: #333;
 
+html,
 body {
   font-family: "Roboto", sans-serif;
   margin: 0;
   padding: 0;
   background: #f9f9f9;
   color: $text-color;
+  overflow-x: hidden;
 }
 
 .app-container {

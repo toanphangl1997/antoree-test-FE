@@ -11,17 +11,28 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
     try {
-      const res = await axiosClient.post("/auth/login", { email, password });
+      const res = await axiosClient.post("/auth/login", {
+        email: email.trim(),
+        password,
+      });
       localStorage.setItem("token", res.data.access_token);
       onLogin(res.data.user.name);
       navigate("/");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Login failed");
+      const message =
+        err.response?.data?.message ||
+        "Cannot connect to server. Please try again.";
+      setError(message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -31,6 +42,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         <h2>Login</h2>
         <form onSubmit={handleSubmit}>
           {error && <p className="error">{error}</p>}
+
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
@@ -40,6 +52,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
 
@@ -52,9 +65,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
-          <button type="submit">Login</button>
+
+          <button type="submit" disabled={loading || !email || !password}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
         </form>
       </div>
     </div>
